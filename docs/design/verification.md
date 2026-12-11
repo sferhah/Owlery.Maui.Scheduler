@@ -591,3 +591,20 @@ events and back showed the chevron fading out and in while the pages were still 
 **Not yet checked on a device:** closing the strip while scrolled to the top of the day, a navigation
 slide onto a week with more all-day lines, and Android rendering of all-day entries in month and
 agenda views. The headless suite covers their layout and reconciliation.
+
+## Windows, in a host app on Windows 11
+
+The Windows handler and the pointer capture ([sections 19](pager.md) and [11](interaction.md)) were
+developed and checked in a host app — the sample has no Windows target — on Windows 11, Debug, with a
+mouse and a touchpad, at 100% and 150% display scale. Each defect recorded in section 19 under Windows
+was seen first and then seen gone: a navigation slide that froze the pager (the animation cancelling
+its jump), a slide to the previous period that never jumped (the last page out of reach), and a page
+turned by itself when the view mode changed (a relayout read as the user). With them fixed, swiping
+with the touchpad, a horizontal wheel and a shift-wheel each turned exactly one page; the host's
+previous / next / today navigation slid in from the right side; a vertical wheel over the pages
+scrolled the hours; a drag with the mouse, held at the edge, paged through periods and dropped where
+it was released, including outside the control; and the timeline, month and agenda each painted their
+background.
+
+Not covered: a touch screen and a pen, the sample app, a Release or trimmed build, and a package
+restored from nuget.org (see `AGENTS.md`: the package as published today carries no Windows build).
